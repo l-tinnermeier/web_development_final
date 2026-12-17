@@ -1,0 +1,38 @@
+<main>
+
+
+  <%# Gonna be lazy and just have "Edit Post" page redirect here with info filled in %>
+  <section id="hero">
+    <h1>New/Edit Post</h1>
+  </section>
+
+  <section id="post-form">
+    <a href="/secure/edit-posts"><- Go back</a>
+
+    <%# Modify with EJS to change default values if editing %>
+    <form>
+      <label>Title</label>
+      <br>
+      <input type="text" id="post-title" value="Post Title">
+      <br><br>
+
+      <label>Tags</label>
+      <br>
+        <label><input type="checkbox" value="HTML">HTML</label>
+        <label><input type="checkbox" value="CSS">CSS</label>
+        <label><input type="checkbox" value="JS">JS</label>
+        <label><input type="checkbox" value="MVC">MVC</label>
+      <br><br>
+
+      <label>Content</label>
+      <br>
+      <input type="text" id="post-content" value="Enter Post Contents">
+      <br><br>
+
+      <input type="submit" value="Publish Post">
+      <input type="submit" value="Cancel">
+    </form>
+
+  </section>
+
+</main>

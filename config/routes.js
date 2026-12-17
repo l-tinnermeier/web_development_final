@@ -20,6 +20,13 @@ module.exports.routes = {
   ***************************************************************************/
 
   '/': { view: 'pages/homepage' },
+  '/syllabus': { view: 'pages/syllabus' },
+  '/blog': { view: 'pages/blog' },
+  '/secure/new-post': { view: 'pages/secure/new-post' },
+  '/secure/edit-posts': { view: 'pages/secure/edit-posts' },
+
+  // This is ONLY for debug purposes and shouldn't be accessable normally
+  '/blog-post': { view: 'pages/blog-post' }
 
 
   /***************************************************************************
