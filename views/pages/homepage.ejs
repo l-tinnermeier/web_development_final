@@ -1,19 +1,6 @@
-<style>
-
-  section:nth-child(odd) {
-      background-color: lightgrey;
-    }
-
-  .home-class-example:nth-child(odd) {
-      background-color: grey;
-    }
-
-
-</style>
-
 <main>
   <section id="hero">
-    <h1>Welcome to Web Development!</h1>
+    <h1>Welcome to <span class="onu-orange">Web Development!</span></h1>
     <h3>An introduction to the inner workings of the World Wide Web</h3>
   </section>
 
@@ -23,18 +10,13 @@
 
     <%# This will be added programmatically later %>
     <table>
+      <% courseTopics.forEach(function(topic) {%>
       <tr>
-        <td>Item 1</td>
-        <td>Desc 1</td>
-        <td>Link 1</td>
+        <td><%= topic.title %></td>
+        <td><%= topic.description %></td>
+        <td><a href="<%= topic.link %>">Link</a></td>
       </tr>
-
-      <tr>
-        <td>Item 2</td>
-        <td>Desc 2</td>
-        <td>Link 2</td>
-      </tr>
-
+      <%})%>
     </table>
 
   </section>
@@ -43,30 +25,22 @@
     <div class="home-text-blob">
       <h3>Unleash your creative potential</h3>
       <%# Probably have an LLM spice this text up %>
-      <p>Learn how to make a website for any of your needs.</p>
+      <p>Learn how to make a website for any of your needs with our project-based approach.</p>
     </div>
-    <div class="home-image-blob">
+    <!-- <div class="home-image-blob">
       <p>Future image here</p>
-    </div>
+    </div> -->
   </section>
 
   <section id="course-examples">
-    <div class="home-class-example">
-      <p>Future image here</p>
-      <h6><a href="#">Project 1 Name</a></h6>
-      <p>Project 1 description</p>
-    </div>
+    <%# programmatically filled %>
 
-    <div class="home-class-example">
-      <p>Future image here</p>
-      <h6><a href="#">Project 2 Name</a></h6>
-      <p>Project 2 description</p>
-    </div>
-
-    <div class="home-class-example">
-      <p>Future image here</p>
-      <h6><a href="#">Project 2 Name</a></h6>
-      <p>Project 3 description</p>
-    </div>
+    <% courseProjects.forEach(function(project) { %>
+      <div class="home-class-example">
+        <img src="<%= project.image %>">
+        <h6><%= project.title %></h6>
+        <p><%= project.description %></p>
+      </div>
+    <%})%>
   </section>
 </main>

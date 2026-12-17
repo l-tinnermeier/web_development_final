@@ -3,36 +3,70 @@
 
   <%# Gonna be lazy and just have "Edit Post" page redirect here with info filled in %>
   <section id="hero">
-    <h1>New/Edit Post</h1>
+    <h1><%= blogItem? "Edit" : "New" %> Post</h1>
   </section>
 
   <section id="post-form">
     <a href="/secure/edit-posts"><- Go back</a>
 
     <%# Modify with EJS to change default values if editing %>
-    <form>
+    <%# man-made slop %>
+    <form action="<%= blogItem? "/update-post" : "/create-post" %>" method="POST">
       <label>Title</label>
       <br>
-      <input type="text" id="post-title" value="Post Title">
+      <% if (blogItem) { %>
+        <input type="text" name="title" id="title" value="<%= blogItem.title %>">
+      <% } else { %>
+        <input type="text" name="title" id="title" value="Post Title">
+      <% } %>
       <br><br>
 
       <label>Tags</label>
       <br>
-        <label><input type="checkbox" value="HTML">HTML</label>
-        <label><input type="checkbox" value="CSS">CSS</label>
-        <label><input type="checkbox" value="JS">JS</label>
-        <label><input type="checkbox" value="MVC">MVC</label>
+      <% if (blogItem) { %>
+        <input type="text" name="tags" id="tags" value="<%= blogItem.tags %>">
+      <% } else { %>
+        <input type="text" name="tags" id="tags" placeholder="Enter comma-separated tags here">
+      <% } %>
       <br><br>
 
       <label>Content</label>
       <br>
-      <input type="text" id="post-content" value="Enter Post Contents">
+      <% if (blogItem) { %>
+        <textarea name="content" id="content"><%= blogItem.content %></textarea>
+      <% } else { %>
+        <textarea name="content" id="content">Enter post content</textarea>
+      <% } %>
       <br><br>
 
-      <input type="submit" value="Publish Post">
-      <input type="submit" value="Cancel">
-    </form>
+      <label>Reading Time</label>
+      <br>
+      <% if (blogItem) { %>
+        <input type="number" step="1" name="readingTime" id="readingTime" value="<%= blogItem.readingTime %>">
+      <% } else { %>
+        <input type="number" step="1" name="readingTime" id="readingTime" value="5">
+      <% } %>
+      <br><br>
+
+      <% if (blogItem) { %>
+        <input type="hidden" name="id" value="<%= blogItem.id %>" required>
+      <% } %>
+
+      <input type="submit" value="<%= blogItem? "Save Post" : "Publish Post" %>" id="pubsav">
+      <a href="/secure/edit-posts">Cancel</a>
+     </form>
 
   </section>
+
+
+  <% if (blogItem) { %>
+    <section>
+      <form action="/delete-post" method="POST">
+        <input type="hidden" name="id" value="<%= blogItem.id %>" required>
+
+        <input type="submit" value="Delete <%= blogItem.title %>">
+      </form>
+    </section>
+  <% } %>
 
 </main>

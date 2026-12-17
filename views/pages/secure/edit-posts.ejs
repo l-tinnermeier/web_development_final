@@ -1,7 +1,7 @@
 <main>
   <section id="hero">
     <h1>Manage Posts</h1>
-    <h3>10 published posts</h3>
+    <h3><%= blogItems.length %> published posts</h3>
   </section>
 
   <section id="posts-lists">
@@ -13,17 +13,14 @@
         <th>Tags</th>
         <th>Actions</th>
       </tr>
-      <tr>
-        <td>Post 1</td>
-        <td>Tags 1</td>
-        <td>Edit | Delete</td>
-      </tr>
-      <tr>
-        <td>Post 2</td>
-        <td>Tags 2</td>
-        <td>Edit | Delete</td>
-      </tr>
 
+      <% blogItems.forEach(function(blogItem) {%>
+        <tr>
+          <td><%= blogItem.title %></td>
+          <td><%= blogItem.tags %></td>
+          <td><a href="/secure/new-post?id=<%= blogItem.id %>">Edit</a></td>
+        </tr>
+      <% })%>
     </table>
   </section>
 </main>

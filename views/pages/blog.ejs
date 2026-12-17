@@ -5,6 +5,8 @@
   </section>
 
   <section id="blog-items">
+
+  <!--
     <nav>
       <button>All Posts</button>
       <button>HTML</button>
@@ -12,23 +14,20 @@
       <button>JavaScript</button>
       <button>MVC</button>
       <button>View all filters</button>
-    </nav>
+    </nav> -->
+
+
 
     <div id="blog-search-results">
-      <div class="blog-item">
-        <p>Future Image here</p>
-        <h6>Title 1</h6>
-        <p>Read Time 1</p>
-        <a href="/blog-post">-></a>
-      </div>
 
-      <div class="blog-item">
-        <p>Future Image here</p>
-        <h6>Title 2</h6>
-        <p>Read Time 2</p>
-        <a href="/blog-post">-></a>
-      </div>
-
+      <% blogItems.forEach(function(blogItem) {%>
+        <div class="blog-item">
+          <p><%= blogItem.tags %></p>
+          <h6><%= blogItem.title %></h6>
+          <p><%= blogItem.readingTime %> minute read</p>
+          <a href="/blog-post?id=<%= blogItem.id %>">-></a>
+        </div>
+      <%})%>
     </div>
   </section>
 </main>

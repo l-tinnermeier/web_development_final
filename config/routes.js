@@ -19,14 +19,19 @@ module.exports.routes = {
   *                                                                          *
   ***************************************************************************/
 
-  '/': { view: 'pages/homepage' },
+  '/': { action: 'homepage/render' },
   '/syllabus': { view: 'pages/syllabus' },
-  '/blog': { view: 'pages/blog' },
-  '/secure/new-post': { view: 'pages/secure/new-post' },
-  '/secure/edit-posts': { view: 'pages/secure/edit-posts' },
+  '/blog': { action: 'blogitem/list' },
+  '/secure/new-post': { action: 'blogitem/edit' },
+  '/secure/edit-posts': { action: 'blogitem/manage'},
 
   // This is ONLY for debug purposes and shouldn't be accessable normally
-  '/blog-post': { view: 'pages/blog-post' }
+  //'/blog-post': { view: 'pages/blog-post' }
+  '/blog-post': { action: 'blogitem/view' },
+
+  'POST /create-post': { action: 'blogitem/create'},
+  'POST /update-post': { action: 'blogitem/update' },
+  'POST /delete-post': { action: 'blogitem/delete' }
 
 
   /***************************************************************************
